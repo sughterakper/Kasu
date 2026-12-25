@@ -1,4 +1,4 @@
-/* Kasu icon set — one family, 24x24 grid, 1.75 stroke, currentColor.
+/* Kasu icon set, one family, 24x24 grid, 1.75 stroke, currentColor.
    Design-skill rule: emoji are never used as structural icons. */
 (function (root) {
   var P = {
@@ -38,7 +38,12 @@
     grid:        '<path d="M4 4h6.4v6.4H4zM13.6 4H20v6.4h-6.4zM4 13.6h6.4V20H4zM13.6 13.6H20V20h-6.4z"/>',
     flag:        '<path d="M5.5 21V4"/><path d="M5.5 5.2h12l-2.2 3.9 2.2 3.9h-12"/>',
 
-    /* pantry glyphs — sealed goods carry a mark instead of a photograph */
+    /* pantry glyphs, sealed goods carry a mark instead of a photograph */
+    leaf:        '<path d="M5 19c0-9 5-14 14.500-14C19.500 14.500 14.500 19 5 19Z"/><path d="M5 19c3-5 6-7.500 10-9.500"/>',
+    fish:        '<path d="M3.500 12c2.500-4 6-5.500 9.500-5.500 2.600 0 4.700 1.600 6 3.500l2-2v8l-2-2c-1.300 1.900-3.400 3.500-6 3.500-3.500 0-7-1.500-9.500-5.500Z"/><path d="M7.500 11v.01M4.800 13.500l-2 2.500M6 14.500l-1 2.700"/>',
+    yam:         '<path d="M4.500 14.500c-1-3 1.500-5.500 5-6.500 3-.9 5-2.500 7.500-2.500 2.700 0 3.800 2.500 2.500 4.800-1.600 2.900-4.500 3-7 5-2.700 2.200-6.800 2.600-8-.8Z"/><path d="M9 11.500v.01M12.500 10.500v.01M8 14.500v.01M15.500 8.500v.01"/>',
+    plantain:    '<path d="M6 4c-1 6.500 2 13 12.500 15.500 1.200.3 1.700-1 .8-1.800C14 13.500 11 9.500 9 4.500 8.400 3 6.200 2.800 6 4Z"/><path d="M7.500 6.500c1 5 3.500 8.500 8.500 11.500"/>',
+    gegg:        '<path d="M12 8c4 0 6.500 2.800 6.500 6.300S15.800 20.500 12 20.500s-6.500-2.700-6.500-6.200S8 8 12 8Z"/><path d="M8.500 8.700C9.500 7 10.700 6.500 12 6.500s2.500.5 3.500 2.200M12 6.500V3.500"/>',
     sack:        '<path d="M8.5 3.5h7l-1 2.6c2.6 1.5 4.5 4.2 4.5 7.4 0 4-3.1 6.5-7 6.5s-7-2.5-7-6.5c0-3.2 1.9-5.9 4.5-7.4l-1-2.6Z"/><path d="M9.5 13.5h5"/>',
     bottle:      '<path d="M10 3.5h4v3l2.2 2.6a4 4 0 0 1 .9 2.5v7.9a1 1 0 0 1-1 1H7.9a1 1 0 0 1-1-1v-7.9a4 4 0 0 1 .9-2.5L10 6.5v-3Z"/><path d="M7 14h10"/>',
     tin:         '<ellipse cx="12" cy="6.2" rx="6" ry="2.4"/><path d="M6 6.2v11.6c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V6.2"/><path d="M6 12c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4"/>',
@@ -57,11 +62,9 @@
 
   /* The Kasu mark: a rounded market basket whose handle cuts a leaf shape. */
   function mark(cls) {
-    return '<svg class="mark ' + (cls || '') + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-      '<path d="M4.6 11.6h22.8l-2 15.2a3 3 0 0 1-3 2.6H9.6a3 3 0 0 1-3-2.6l-2-15.2Z" fill="currentColor" opacity=".92"/>' +
-      '<path d="M26 2.4c0 6.2-3.6 9.6-8.9 9.6-1.4 0-2.6-.2-3.6-.6 0-6.2 3.6-9.6 8.9-9.6 1.4 0 2.6.2 3.6.6Z" fill="currentColor"/>' +
-      '<path d="M11.4 16.4v7.8M20.6 16.4v7.8" stroke="var(--void,#0E100C)" stroke-width="2.4" stroke-linecap="round" fill="none"/>' +
-      '</svg>';
+    return '<svg class="mark ' + (cls || '') + '" viewBox="4 2 24 28" aria-hidden="true" focusable="false" fill="currentColor">' +
+      '<path fill-rule="evenodd" d="M4.6 11.6h22.8l-2 15.2a3 3 0 0 1-3 2.6H9.6a3 3 0 0 1-3-2.6l-2-15.2ZM10.2 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0ZM19.4 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0Z"/>' +
+      '<path d="M26 2.4c0 6.2-3.6 9.6-8.9 9.6-1.4 0-2.6-.2-3.6-.6 0-6.2 3.6-9.6 8.900-9.600 1.400 0 2.600.200 3.600.600Z"/></svg>';
   }
 
   root.KI = { icon: icon, mark: mark, paths: P };

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Kasua weekly basket</title>
+<meta name="description" content="Pick a basket and a day. We do the market run every week.">
+<meta name="theme-color" content="#0B2418">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/tomatoBasket.jpg" as="image">
+<link rel="stylesheet" href="assets/home.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="4 2 24 28"><path fill-rule="evenodd" d="M4.6 11.6h22.8l-2 15.2a3 3 0 0 1-3 2.6H9.6a3 3 0 0 1-3-2.6l-2-15.2ZM10.2 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0ZM19.4 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0Z"/><path d="M26 2.4c0 6.2-3.6 9.6-8.9 9.6-1.4 0-2.6-.2-3.6-.6 0-6.2 3.6-9.6 8.9-9.6 1.4 0 2.6.2 3.6.6Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Kasua home"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="market.html">Market</a><a href="weekly.html" aria-current=page>Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact</a>
+    <a class="btn small" href="app.html">Try the demo</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="intro right"><img src="assets/images/tomatoBasket.jpg" alt="A hand lifting a full basket of tomatoes" fetchpriority="high"><div><h1>Set it once. Eat all week.</h1><p>Pick a basket and a day. We do the same market run for you every week until you say stop.</p></div></section>
+<section class="plan cream" id="plan">
+  <div class="choose">
+    <h2>Build yours.</h2>
+    <h3 id="k">Which basket?</h3>
+    <div class="kits" role="group" aria-labelledby="k">
+      <button aria-pressed="true" data-kit="stew"><img src="assets/images/stew.jpg" alt=""><span><b>Stew base</b>Tomatoes, tatashe, rodo, onions</span></button>
+      <button aria-pressed="false" data-kit="soup"><img src="assets/images/efo.jpg" alt=""><span><b>Soup greens</b>Ugu, efo, waterleaf, scent leaf</span></button>
+    </div>
+    <h3 id="dd">Which day?</h3>
+    <div class="days" role="group" aria-labelledby="dd"><button aria-pressed="false">Mon</button><button aria-pressed="true">Wed</button><button aria-pressed="false">Fri</button><button aria-pressed="false">Sat</button></div>
+  </div>
+  <div class="ticket" aria-live="polite"></div>
+</section>
+<section class="terms">
+  <h2>No wahala terms.</h2>
+  <dl>
+    <div><dt>Stop any time</dt><dd>No contract. Nobody will call to beg you.</dd></div>
+    <div><dt>Skip a week</dt><dd>Travelling? Skip it. You do not pay for a week you skip.</dd></div>
+    <div><dt>See the price first</dt><dd>If tomatoes go up, you see the new total the night before and can remove them.</dd></div>
+    <div><dt>Same checks</dt><dd>A weekly basket gets the same hand check as any other order.</dd></div>
+  </dl>
+</section>
+<section class="soon small">
+  <h2>Coming soon to Abuja.</h2>
+  <div class="row"><a class="btn dark" href="https://www.instagram.com/kasua.234/" target="_blank" rel="noopener">Follow @kasua.234</a><a class="quiet" href="app.html">Try the demo app</a></div>
+</section>
+</main>
+
+<footer><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a><nav aria-label="Footer"><a href="market.html">Market</a><a href="weekly.html">Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact</a></nav><p>Demo site. Sample prices. Nothing is charged.</p></footer>
+<script src="assets/home.js" defer></script>
+</body>
+</html>

@@ -3,29 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kasua — market produce, held to supermarket standard</title>
-<meta name="description" content="Kasua: Abuja market produce inspected and photographed at the stall before it leaves. Buyer, seller and admin views. English, Igbo, Hausa and Yoruba.">
-<meta name="theme-color" content="#0d291a">
+<title>Kasua. Market food, checked by hand. Coming soon to Abuja</title>
+<meta name="description" content="Kasua shops the market for you, checks every item by hand, and brings it to your door. Coming soon to Abuja.">
+<meta name="theme-color" content="#0B2418">
+<!-- links shared before the website existed, like /#/buy/market, still open the app -->
+<script>if(location.hash.indexOf('#/')===0)location.replace('app.html'+location.hash)</script>
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css">
+<link rel="preload" href="assets/images/heroStall.jpg" as="image">
+<link rel="stylesheet" href="assets/home.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<main id="root"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="4 2 24 28"><path fill-rule="evenodd" d="M4.6 11.6h22.8l-2 15.2a3 3 0 0 1-3 2.6H9.6a3 3 0 0 1-3-2.6l-2-15.2ZM10.2 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0ZM19.4 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0Z"/><path d="M26 2.4c0 6.2-3.6 9.6-8.9 9.6-1.4 0-2.6-.2-3.6-.6 0-6.2 3.6-9.6 8.9-9.6 1.4 0 2.6.2 3.6.6Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to the page</a>
 
-<div class="demobar" role="navigation" aria-label="Demo role switcher">
-  <span class="lab">Demo</span>
-  <a href="#/buy"  data-role="buy">Buyer</a>
-  <a href="#/sell" data-role="sell">Seller</a>
-  <a href="#/ops"  data-role="ops">Admin</a>
-  <button onclick="resetDemo()" aria-label="Reset demo state" title="Reset demo state">
-    <svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>
-  </button>
-</div>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Kasua home"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="market.html">Market</a><a href="weekly.html">Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact</a>
+    <a class="btn small" href="app.html">Try the demo</a>
+  </nav>
+</header>
 
-<script src="assets/icons.js"></script>
-<script src="assets/i18n.js"></script>
-<script src="assets/app.data.js"></script>
-<script src="assets/app.js"></script>
+<main id="main">
+<section class="hero">
+  <img src="assets/images/heroStall.jpg" alt="A market woman standing behind baskets piled with red peppers and tomatoes" fetchpriority="high">
+  <div class="copy">
+    <h1>Ten tomatoes. <em>Ten good ones.</em></h1>
+    <p>Kasua shops the market for you, checks every item by hand, and brings it to your door. Coming soon to Abuja.</p>
+    <div class="row"><a class="btn" href="#game">Spot the bad tomato</a><a class="quiet" href="#cook">See what dinner costs</a></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span><span>Saturday is missing</span></div></div>
+
+<section class="case" id="case">
+  <div class="head"><h2>Who stole your Saturday?</h2><p>Four suspects. Tap the ones you think did it.</p></div>
+  <ul class="suspects">
+    <li><button aria-pressed="false"><img src="assets/brand/suspect-traffic.webp" alt="" loading="lazy" width="810" height="780"><b>Traffic</b><span>Held you for two hours. Moved one metre.</span><i>Guilty</i></button></li>
+    <li><button aria-pressed="false"><img src="assets/brand/suspect-sun.webp" alt="" loading="lazy" width="810" height="780"><b>The sun</b><span>Cooked you before you cooked anything.</span><i>Guilty</i></button></li>
+    <li><button aria-pressed="false"><img src="assets/brand/suspect-price.webp" alt="" loading="lazy" width="810" height="780"><b>Last price</b><span>Was never the last price.</span><i>Guilty</i></button></li>
+    <li><button aria-pressed="false"><img src="assets/brand/suspect-tomato.webp" alt="" loading="lazy" width="810" height="780"><b>Bottom tomato</b><span>Hid under the fine ones until you got home.</span><i>Guilty</i></button></li>
+  </ul>
+  <p class="verdict" role="status"></p>
+</section>
+
+<section class="game" id="game">
+  <div class="say">
+    <h2>Pick five good ones.</h2>
+    <p>They all look fine from the front. Some are lying. Tap a tomato to turn it over.</p>
+    <p class="count" role="status"></p>
+    <button class="btn dark again" hidden>Try another basket</button>
+  </div>
+  <div class="tray" role="group" aria-label="Ten tomatoes"></div>
+</section>
+
+<section class="run">
+  <h2>You rest. We run the market.</h2>
+  <div class="mosaic">
+    <figure class="a"><img src="assets/images/marketRow.jpg" alt="A man choosing fruit at a market stall stacked with oranges, mangoes and watermelons" loading="lazy"><figcaption><b>We go early</b>Before the good ones are picked over.</figcaption></figure>
+    <figure class="b"><img src="assets/images/tomatoBasket.jpg" alt="A hand lifting a full basket of tomatoes" loading="lazy"><figcaption><b>We turn everything over</b>Soft, bruised or tired stays behind.</figcaption></figure>
+    <figure class="c"><img src="assets/images/rider.jpg" alt="A delivery rider moving fast through city traffic at night" loading="lazy"><figcaption><b>We ride to you</b>You were in a meeting. Dinner was on its way.</figcaption></figure>
+  </div>
+</section>
+
+<section class="cook" id="cook">
+  <div class="dish"><img src="assets/images/stew.jpg" alt=""></div>
+  <div class="menu">
+    <h2>What are you cooking?</h2>
+    <div class="pots" role="group" aria-label="Choose a meal"></div>
+    <div class="slip" aria-live="polite"></div>
+    <p class="fine">Sample prices from our demo. Real prices come at launch.</p>
+  </div>
+</section>
+
+<section class="mother">
+  <img src="assets/images/qualityHands.jpg" alt="Two hands holding four ripe tomatoes on the vine" loading="lazy">
+  <div><h2>If you would not serve it to your mother, we will not send it.</h2><a class="quiet" href="guarantee.html">Read the guarantee</a></div>
+</section>
+
+<section class="soon">
+  <svg aria-hidden="true"><use href="#mark"/></svg>
+  <h2>Coming soon to Abuja.</h2>
+  <p>Follow us and you will know the day we open.</p>
+  <div class="row"><a class="btn dark" href="https://www.instagram.com/kasua.234/" target="_blank" rel="noopener">Follow @kasua.234</a><a class="quiet" href="app.html">Try the demo app</a></div>
+</section>
+</main>
+
+<footer><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a><nav aria-label="Footer"><a href="market.html">Market</a><a href="weekly.html">Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact</a></nav><p>Demo site. Sample prices. Nothing is charged.</p></footer>
+<script src="assets/home.js" defer></script>
 </body>
 </html>

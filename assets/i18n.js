@@ -1,8 +1,8 @@
-/* Kasua — language layer. English · Igbo · Hausa · Yoruba.
+/* Kasua, language layer. English · Igbo · Hausa · Yoruba.
  *
  * IMPORTANT, and stated plainly: the Igbo, Hausa and Yoruba strings below are a
  * best-effort first pass. They are good enough to demo the feature and to show a
- * native speaker what needs fixing — they are NOT reviewed translations and
+ * native speaker what needs fixing, they are NOT reviewed translations and
  * should not ship to real customers until someone who speaks each language has
  * gone through them. Diacritics in particular need checking.
  *
@@ -21,8 +21,12 @@
   var DICT = {
 
     en: {
+      min_done:'You have reached the minimum. Nice.', order_in:'Order in. Go and rest.', meal_in:'is in your basket',
+      redeem_soon:'Points open when we launch', photo_soon:'Photo coming', item_one:'item', list_try:'Show me an example', nothing:'Nothing by that name',
+      nothing_sub:'Even the bottom tomato could not find it. Try another word.',
+      spin_title:'What should I cook?', spin_sub:'Spin and let the tomato decide',
       sealed:'Sealed', cat_fresh:'Fresh', cat_pantry:'Pantry',
-      fresh_note:'Photographed at the stall', sealed_note:'Comes sealed — not inspected',
+      fresh_note:'Photographed at the stall', sealed_note:'Comes sealed, not inspected',
       /* welcome + minimum spend */
       w_tagline:'Ten tomatoes. Ten good ones.',
       w_sub:'Market produce from Wuse, checked by hand and photographed before it leaves the stall.',
@@ -32,13 +36,13 @@
       w_change:'You can change both later',
       min_title:'Minimum order',
       min_short:'Add {X} more to check out',
-      min_note:'Orders start at {MIN}. One rider, one run — smaller baskets cost more to deliver than they are worth.',
+      min_note:'Orders start at {MIN}. One rider, one run, smaller baskets cost more to deliver than they are worth.',
       /* nav + chrome */
       nav_market:'Market', nav_prices:'Prices', nav_list:'My List', nav_basket:'Basket', nav_me:'Me',
       nav_demand:'Orders', nav_pickups:'Pickups', nav_score:'Score', nav_payouts:'Payouts',
       nav_today:'Today', nav_vendors:'Vendors', nav_quality:'Quality', nav_zones:'Zones',
       search_ph:'Search tomatoes, ugu, catfish…',
-      delivering_to:'delivering today', closes_in:'Market closes for tomorrow in',
+      delivering_to:'demo', closes_in:'Market closes for tomorrow in',
       back:'Back', done:'Done', cancel:'Cancel', confirm:'Confirm', add:'Add', added:'Added',
       yes:'Yes', no:'No', all:'Everything', items:'items', week:'week', free:'Free',
 
@@ -75,7 +79,7 @@
       pay_transfer_sub:'Account shown after you confirm', pay_card_sub:'Saved card ending 4417',
       pay_cash_sub:'Cash to the rider',
       approve_debit:'Approve payment', approve_sub:'You approve every debit before it happens.',
-      demo_no_charge:'Demo — nothing is charged',
+      demo_no_charge:'Demo, nothing is charged',
 
       /* scheduling */
       today:'Today', tomorrow:'Tomorrow', slot_morning:'Morning', slot_afternoon:'Afternoon',
@@ -115,7 +119,7 @@
 
     ig: {
       sealed:'Emechiri', cat_fresh:'Ọhụrụ', cat_pantry:'Ụlọ nkwakọba',
-      fresh_note:'E sere ya foto n’ahịa', sealed_note:'Ọ bịara mechiri emechi — a nyochaghị ya',
+      fresh_note:'E sere ya foto n’ahịa', sealed_note:'Ọ bịara mechiri emechi, a nyochaghị ya',
       w_tagline:'Tomato iri. Iri ha dị mma.',
       w_sub:'Ihe ubi si Wuse, e ji aka nyochaa ma see foto tupu ọ hapụ ebe ahịa.',
       w_lang:'Họrọ asụsụ gị',
@@ -124,7 +128,7 @@
       w_change:'Ị nwere ike ịgbanwe ha abụọ mgbe e mesịrị',
       min_title:'Ihe kacha nta ị ga-azụ',
       min_short:'Tinye {X} ọzọ ka ị kwụọ ụgwọ',
-      min_note:'Ịzụ ahịa na-amalite na {MIN}. Otu onye na-ebuga, otu njem — obere nkata na-efu ego karịa uru ọ bara.',
+      min_note:'Ịzụ ahịa na-amalite na {MIN}. Otu onye na-ebuga, otu njem, obere nkata na-efu ego karịa uru ọ bara.',
       nav_market:'Ahịa', nav_prices:'Ọnụahịa', nav_list:'Ndepụta m', nav_basket:'Nkata', nav_me:'Mụ',
       nav_demand:'Ihe achọrọ', nav_pickups:'Nnakọta', nav_score:'Ọkwa', nav_payouts:'Ụgwọ',
       nav_today:'Taa', nav_vendors:'Ndị na-ere', nav_quality:'Ịdị mma', nav_zones:'Mpaghara',
@@ -162,7 +166,7 @@
       pay_transfer_sub:'A ga-egosi akaụntụ mgbe i kwadoro', pay_card_sub:'Kaadị na-akwụsị na 4417',
       pay_cash_sub:'Nye onye na-ebuga ego',
       approve_debit:'Kwado ịkwụ ụgwọ', approve_sub:'Ị na-akwado ego ọ bụla tupu e wepụ ya.',
-      demo_no_charge:'Demo — anaghị anara gị ego',
+      demo_no_charge:'Demo, anaghị anara gị ego',
 
       today:'Taa', tomorrow:'Echi', slot_morning:'Ụtụtụ', slot_afternoon:'Ehihie',
       slot_evening:'Mgbede', slot_morning_t:'8 – 11 ụtụtụ', slot_afternoon_t:'12 – 3 ehihie',
@@ -193,12 +197,12 @@
       g1:'A na-ese ya foto tupu ọ pụọ', g1s:'Nkata ọ bụla, e depụtara oge na aha n’ahịa.',
       g2:'Otu pị iji dochie ya', g2s:'Ruo elekere itoolu abalị echi. Ọ dịghị fọm, ọ dịghị esemokwu.',
       g3:'Ndị na-ere abụọ, a na-enyocha kwa izu', g3s:'Ọ gafee 15% ugboro abụọ, a chụpụ ha.',
-      lang_note:'Igbo, Hausa na Yoruba bụ nsụgharị mbụ — onye na-asụ ya kwesịrị ilele ya.'
+      lang_note:'Igbo, Hausa na Yoruba bụ nsụgharị mbụ, onye na-asụ ya kwesịrị ilele ya.'
     },
 
     ha: {
       sealed:'A rufe', cat_fresh:'Sabo', cat_pantry:'Kayan ajiya',
-      fresh_note:'An ɗauki hoto a shago', sealed_note:'Ya zo a rufe — ba a duba ba',
+      fresh_note:'An ɗauki hoto a shago', sealed_note:'Ya zo a rufe, ba a duba ba',
       w_tagline:'Tumatir goma. Goma masu kyau.',
       w_sub:'Kayan lambu daga Wuse, an duba da hannu an kuma ɗauki hoto kafin ya bar shago.',
       w_lang:'Zaɓi harshenka',
@@ -207,7 +211,7 @@
       w_change:'Za ka iya canza duka biyu daga baya',
       min_title:'Mafi ƙarancin oda',
       min_short:'Ƙara {X} don ka biya',
-      min_note:'Oda na farawa daga {MIN}. Mai kaiwa ɗaya, tafiya ɗaya — ƙananan kwando sun fi tsada a kai fiye da darajarsu.',
+      min_note:'Oda na farawa daga {MIN}. Mai kaiwa ɗaya, tafiya ɗaya, ƙananan kwando sun fi tsada a kai fiye da darajarsu.',
       nav_market:'Kasuwa', nav_prices:'Farashi', nav_list:'Jerina', nav_basket:'Kwando', nav_me:'Ni',
       nav_demand:'Buƙata', nav_pickups:'Ɗauka', nav_score:'Maki', nav_payouts:'Biya',
       nav_today:'Yau', nav_vendors:'Masu sayarwa', nav_quality:'Inganci', nav_zones:'Yankuna',
@@ -245,7 +249,7 @@
       pay_transfer_sub:'Za a nuna asusu bayan ka tabbatar', pay_card_sub:'Kati mai ƙarewa da 4417',
       pay_cash_sub:'Ba wa mai kaiwa kuɗi',
       approve_debit:'Amince da biyan', approve_sub:'Kai ne ke amincewa kafin a cire kowane kuɗi.',
-      demo_no_charge:'Demo — ba a cire kuɗi',
+      demo_no_charge:'Demo, ba a cire kuɗi',
 
       today:'Yau', tomorrow:'Gobe', slot_morning:'Safe', slot_afternoon:'Rana',
       slot_evening:'Yamma', slot_morning_t:'8 – 11 na safe', slot_afternoon_t:'12 – 3 na rana',
@@ -276,12 +280,12 @@
       g1:'Ana ɗaukar hoto kafin ya bar kasuwa', g1s:'Kowane kwando, da lokaci da sunan mai dubawa.',
       g2:'Danna sau ɗaya a maye gurbinsa', g2s:'Har ƙarfe 9 na daren gobe. Babu fom, babu jayayya.',
       g3:'Masu sayarwa biyu, ana ba su maki kowane mako', g3s:'Ya wuce 15% sau biyu, sai a cire shi.',
-      lang_note:'Igbo, Hausa da Yoruba fassara ta farko ce — tana buƙatar duba daga masani.'
+      lang_note:'Igbo, Hausa da Yoruba fassara ta farko ce, tana buƙatar duba daga masani.'
     },
 
     yo: {
       sealed:'Tí a dì', cat_fresh:'Tuntun', cat_pantry:'Ilé ìtajà',
-      fresh_note:'A ya fọ́tò rẹ̀ ní ibùdó', sealed_note:'Ó dé ní dídì — a kò yẹ̀ ẹ́ wò',
+      fresh_note:'A ya fọ́tò rẹ̀ ní ibùdó', sealed_note:'Ó dé ní dídì, a kò yẹ̀ ẹ́ wò',
       w_tagline:'Tòmátì mẹ́wàá. Mẹ́wàá tó dára.',
       w_sub:'Ọjà láti Wuse, a fi ọwọ́ yẹ̀ ẹ́ wò a sì ya fọ́tò rẹ̀ kí ó tó kúrò ní ibùdó.',
       w_lang:'Yan èdè rẹ',
@@ -290,7 +294,7 @@
       w_change:'O lè yí àwọn méjèèjì padà nígbà tó bá yá',
       min_title:'Ìwọ̀n ìbéèrè tí ó kéré jù',
       min_short:'Fi {X} kún un kí o tó sanwó',
-      min_note:'Ìbéèrè bẹ̀rẹ̀ ní {MIN}. Ẹni tó ń fijíṣẹ́ kan, ìrìn kan — agbọ̀n kékeré ná owó ìfijíṣẹ́ ju iye rẹ̀ lọ.',
+      min_note:'Ìbéèrè bẹ̀rẹ̀ ní {MIN}. Ẹni tó ń fijíṣẹ́ kan, ìrìn kan, agbọ̀n kékeré ná owó ìfijíṣẹ́ ju iye rẹ̀ lọ.',
       nav_market:'Ọjà', nav_prices:'Owó', nav_list:'Àkọsílẹ̀ mi', nav_basket:'Agbọ̀n', nav_me:'Èmi',
       nav_demand:'Ohun tí a fẹ́', nav_pickups:'Gbígbà', nav_score:'Àmì', nav_payouts:'Ìsanwó',
       nav_today:'Lónìí', nav_vendors:'Atáwọn', nav_quality:'Dídára', nav_zones:'Agbègbè',
@@ -328,7 +332,7 @@
       pay_transfer_sub:'A ó fi àkántì hàn lẹ́yìn tí o bá fọwọ́ sí', pay_card_sub:'Káàdì tó parí ní 4417',
       pay_cash_sub:'Fún ẹni tó ń fijíṣẹ́ ní owó',
       approve_debit:'Fọwọ́ sí ìsanwó', approve_sub:'Ìwọ ni ó fọwọ́ sí owó kọ̀ọ̀kan kí a tó gbà á.',
-      demo_no_charge:'Demo — a kò gba owó kankan',
+      demo_no_charge:'Demo, a kò gba owó kankan',
 
       today:'Lónìí', tomorrow:'Ọ̀la', slot_morning:'Àárọ̀', slot_afternoon:'Ọ̀sán',
       slot_evening:'Ìrọ̀lẹ́', slot_morning_t:'8 – 11 àárọ̀', slot_afternoon_t:'12 – 3 ọ̀sán',
@@ -359,7 +363,7 @@
       g1:'A ya fọ́tò rẹ̀ kí ó tó kúrò', g1s:'Agbọ̀n kọ̀ọ̀kan, pẹ̀lú àkókò àti orúkọ ní ibùdó.',
       g2:'Ìtẹ̀ kan láti rọ́pò rẹ̀', g2s:'Títí di aago mẹ́sàn-án alẹ́ ọ̀la. Kò sí fọ́ọ̀mù, kò sí ìjà.',
       g3:'Atáwọn méjì, a ń fún wọn ní àmì lọ́sọ̀ọ̀sẹ̀', g3s:'Bí ó bá kọjá 15% lẹ́ẹ̀mejì, a ó yọ ibùdó náà kúrò.',
-      lang_note:'Igbo, Hausa àti Yorùbá jẹ́ ìtumọ̀ àkọ́kọ́ — ó nílò àyẹ̀wò ọ̀dọ̀ ẹni tí ó sọ èdè náà.'
+      lang_note:'Igbo, Hausa àti Yorùbá jẹ́ ìtumọ̀ àkọ́kọ́, ó nílò àyẹ̀wò ọ̀dọ̀ ẹni tí ó sọ èdè náà.'
     }
   };
 

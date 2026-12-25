@@ -1,7 +1,7 @@
 @import url("tokens.css");
 
 /* ============================================================
-   Kasua app — buyer · seller · admin
+   Kasua app, buyer · seller · admin
    Layout signatures that are ours, not borrowed:
      .ledger     timestamped inspection log
      .receipt    perforated proof receipt
@@ -10,7 +10,7 @@
    ============================================================ */
 
 /* Text size is a user setting, not a fixed choice. Everything below is sized in
-   rem, so moving the root size scales the whole interface — including tap
+   rem, so moving the root size scales the whole interface, including tap
    targets, because paddings are rem too. Set from the Me screen. */
 html{ font-size:16px; }
 html[data-scale="lg"]{ font-size:19px; }
@@ -47,7 +47,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 /* Deliberately no list-entrance stagger. This is a product surface: it
    opens into a task, and watching rows assemble themselves on every
    navigation is decoration, not state. Motion here is reserved for things
-   that changed — see .bump, .fly and the tracking pulse. */
+   that changed, see .bump, .fly and the tracking pulse. */
 
 /* ---------- top bar ---------- */
 .bar{ flex:none; background:var(--deep); color:var(--on-deep); padding:.8rem 1rem .7rem;
@@ -70,7 +70,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
   background:oklch(1 0 0 / .08); border-radius:11px; padding:.55rem .8rem;
   font-size:.82rem; color:var(--on-deep-2); }
 
-/* the live cut-off countdown — urgency, honestly framed */
+/* the live cut-off countdown, urgency, honestly framed */
 .cutoff{ display:flex; align-items:center; gap:.45rem; margin-top:.6rem; font-size:.7rem;
   font-weight:700; color:var(--gold); letter-spacing:.01em; }
 .cutoff .ico{ width:14px; height:14px; }
@@ -80,7 +80,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .nav{ flex:none; display:flex; background:#fff; border-top:1px solid var(--line);
   padding:.35rem .25rem calc(.4rem + env(safe-area-inset-bottom,0px)); }
 /* below the desktop breakpoint the device is full-bleed, so the floating demo bar
-   would sit on top of the tab bar — reserve a lane for it instead. */
+   would sit on top of the tab bar, reserve a lane for it instead. */
 @media (max-width:919px){
   .nav{ padding-bottom:calc(3.6rem + env(safe-area-inset-bottom,0px)); }
 }
@@ -108,7 +108,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .sect .m{ font-size:.78rem; color:var(--ink-3); font-weight:700; }
 /* .eye is reserved for genuinely named artifacts (the inspection ledger,
    the dark panel kickers). A tracked uppercase eyebrow above every single
-   section is template grammar, not voice — most labels use .lbl. */
+   section is template grammar, not voice, most labels use .lbl. */
 .eye{ font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
 .lbl{ font-size:.82rem; font-weight:700; color:var(--ink-2); margin-bottom:.4rem; }
 .mut{ color:var(--ink-2); }
@@ -160,7 +160,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
   font-size:1.05rem; font-weight:800; }
 
 /* ============================================================
-   PRICE BOARD — the movement screen
+   PRICE BOARD, the movement screen
    ============================================================ */
 .prow{ display:flex; align-items:center; gap:.75rem; padding:.7rem 1rem; background:#fff;
   border-bottom:1px solid var(--line); }
@@ -178,7 +178,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .mv.fl{ background:var(--sunken); color:var(--ink-2); }
 
 /* ============================================================
-   SHOPPING LIST — type it or send a photo
+   SHOPPING LIST, type it or send a photo
    ============================================================ */
 .listbox{ margin:.75rem 1rem 0; }
 .listbox textarea{ min-height:7.5rem; font-size:1rem; line-height:1.6; border-radius:var(--r);
@@ -244,7 +244,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .sizebtn.on .l{ color:var(--act-press); }
 
 /* ============================================================
-   SEALED GOODS — a glyph tile, never a photograph.
+   SEALED GOODS, a glyph tile, never a photograph.
    Nobody inspects a sealed bag of salt, so it does not get the
    inspection stamp. Making that visible in the card is the whole
    point: photo = a person looked at it, tile = it came sealed.
@@ -262,7 +262,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .th.sealed .ico{ width:1.4rem; height:1.4rem; stroke-width:1.5; }
 
 /* ============================================================
-   WELCOME — the one screen that earns Committed colour.
+   WELCOME, the one screen that earns Committed colour.
    Everything else in the app is Restrained; this is the single
    surface where the brand green carries the whole thing.
    Two decisions, both pre-answered, so one tap gets you in.
@@ -349,7 +349,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
   min-height:158px; display:flex; align-items:flex-end; color:#fff; }
 .promo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 /* The scrim carries the contrast on its own rather than assuming the photo
-   underneath is dark — fully opaque where the words actually sit. */
+   underneath is dark, fully opaque where the words actually sit. */
 .promo .sh{ position:absolute; inset:0;
   background:linear-gradient(105deg, var(--deep) 0%, oklch(0.255 0.045 158 / .93) 44%,
     oklch(0.255 0.045 158 / .40) 84%); }
@@ -377,7 +377,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .pc .im{ position:relative; aspect-ratio:5/4; overflow:hidden; background:var(--sunken); }
 .pc .im img{ width:100%; height:100%; object-fit:cover; transition:transform var(--t-slow); }
 .pc:hover .im img{ transform:scale(1.05); }
-/* the inspection stamp — gold, corner-set, rotated. Ours. */
+/* the inspection stamp, gold, corner-set, rotated. Ours. */
 .stampb{ position:absolute; top:6px; left:6px; display:flex; align-items:center; gap:.22rem;
   background:oklch(0.255 0.045 158 / .94); color:var(--gold-on-deep);
   font-size:.58rem; font-weight:800; letter-spacing:.03em; text-transform:uppercase;
@@ -393,7 +393,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .add{ width:2rem; height:2rem; border-radius:9px; background:var(--deep); color:#fff;
   display:flex; align-items:center; justify-content:center; flex:none; position:relative;
   transition:transform var(--t-fast), background var(--t-fast); }
-.add:after{ content:; position:absolute; top:50%; left:50%; width:44px; height:44px;
+.add:after{ content:""; position:absolute; top:50%; left:50%; width:44px; height:44px;
   transform:translate(-50%,-50%); }
 .add:active{ transform:scale(.88); }
 .add.in{ background:var(--ok); font-size:.8rem; font-weight:800; }
@@ -414,7 +414,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 /* The switch reads at 46x28 but answers to a full 44px-tall touch area. */
 .sw{ width:46px; height:28px; border-radius:14px; background:var(--line-strong); position:relative; flex:none;
   transition:background var(--t-fast); }
-.sw:after{ content:; position:absolute; top:50%; left:50%; width:48px; height:44px;
+.sw:after{ content:""; position:absolute; top:50%; left:50%; width:48px; height:44px;
   transform:translate(-50%,-50%); }
 .sw.on{ background:var(--ok); }
 .sw i{ position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%;
@@ -430,7 +430,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .opt.sel .rd:after{ content:""; position:absolute; inset:3px; border-radius:50%; background:var(--act); }
 .opt .nm{ font-size:.92rem; font-weight:700; } .opt .un{ font-size:.79rem; color:var(--ink-3); }
 
-/* ---------- THE LEDGER — our signature timeline ---------- */
+/* ---------- THE LEDGER, our signature timeline ---------- */
 .ledger{ margin:.75rem 1rem 0; background:#fff; border:1px solid var(--line);
   border-radius:var(--r); overflow:hidden; box-shadow:var(--sh-1); }
 .ledger .lh{ display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem;
@@ -453,7 +453,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .lg.done .t,.lg.now .t{ color:var(--ink); }
 .lg .s{ font-size:.7rem; color:var(--ink-3); margin-top:.05rem; }
 
-/* ---------- THE RECEIPT — perforated proof card ---------- */
+/* ---------- THE RECEIPT, perforated proof card ---------- */
 .receipt{ margin-top:.55rem; background:var(--bg); border:1px solid var(--line);
   border-radius:10px; overflow:hidden; position:relative; }
 .receipt:before,.receipt:after{ content:""; position:absolute; left:0; right:0; height:6px;
@@ -511,7 +511,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
 .kpi .dl .ico{ width:11px; height:11px; stroke-width:2.6; }
 .kpi .dl.good{ color:var(--ok) } .kpi .dl.bad{ color:var(--bad) }
 
-/* sparkline bars — accessible: value labelled, not colour-only */
+/* sparkline bars, accessible: value labelled, not colour-only */
 .spark{ display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:.4rem; }
 .spark i{ flex:1; background:var(--ok-tint); border-radius:2px 2px 0 0; min-height:3px; }
 .spark i.hi{ background:var(--ok); }
@@ -591,7 +591,7 @@ input,select,textarea{ width:100%; font:inherit; color:var(--ink); background:#f
   padding:0 .6rem; text-decoration:underline; font-weight:600; color:var(--ink-2); }
 
 /* ============================================================
-   MARKET HEADER — collapsed.
+   MARKET HEADER, collapsed.
    Two stat cards and a full-width reorder panel used to push the
    first product 650px down an 844px screen. Same information, one
    slim strip and one row: the shelf now starts near the top.

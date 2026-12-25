@@ -1,4 +1,4 @@
-/* Kasua — demo data. Prices in naira, units the way Abuja markets actually sell.
+/* Kasua, demo data. Prices in naira, units the way Abuja markets actually sell.
  *
  * `syn` matters more than it looks: it is what the shopping-list parser matches
  * against, so it carries the English, Igbo, Hausa and Yoruba names for each item
@@ -31,43 +31,43 @@ KASU.PRODUCTS = [
   { id:'tatashe',   name:'Tatashe',         unit:'8 pieces · bell pepper', price:1500, img:'tatashe.jpg',      cat:'stew',    delta:4,
     why:'Rain slowed the Kaduna trucks',
     syn:['tatashe','bell pepper','sweet pepper','ata tatashe','red pepper','tanjere'] },
-  { id:'rodo',      name:'Rodo',            unit:'per rubber · hot',       price:1000, img:'rodo.jpg',         cat:'stew',    delta:0,
+  { id:'rodo',      name:'Rodo',            unit:'per rubber · hot',       price:1000, img:'rodoReal.jpg',         cat:'stew',    delta:0,
     why:'Steady all week',
     syn:['rodo','scotch bonnet','hot pepper','ata rodo','ose','barkono','ata wewe','pepper'] },
   { id:'onion',     name:'Onions',          unit:'2kg bag · dry skins',    price:1800, img:'onion.jpg',        cat:'stew',    delta:7,
     why:'Northern stock thinning before the new crop',
     syn:['onion','onions','albasa','alubosa','yabasi','ayo'] },
 
-  { id:'ugu',       name:'Ugu leaves',      unit:'per bunch',              price:800,  img:'ugu.jpg',          cat:'greens',  delta:-5,
+  { id:'ugu',       name:'Ugu leaves',      unit:'per bunch',              price:800,  soon:true, glyph:'leaf',          cat:'greens',  delta:-5,
     why:'Local farms cutting daily',
     syn:['ugu','ugwu','pumpkin leaf','pumpkin leaves','fluted pumpkin'] },
   { id:'efo',       name:'Efo shoko',       unit:'per bunch',              price:600,  img:'efo.jpg',          cat:'greens',  delta:0,
     why:'Steady all week',
     syn:['efo','shoko','efo shoko','spinach','alayyahu','soko','green'] },
-  { id:'waterleaf', name:'Waterleaf',       unit:'per bunch',              price:700,  img:'waterleaf.jpg',    cat:'greens',  delta:-3,
+  { id:'waterleaf', name:'Waterleaf',       unit:'per bunch',              price:700,  soon:true, glyph:'leaf',    cat:'greens',  delta:-3,
     why:'Good rains, plenty cut',
     syn:['waterleaf','water leaf','gbure','mgbolodi'] },
-  { id:'scentleaf', name:'Scent leaf',      unit:'per bunch · nchanwu',    price:400,  img:'scentleaf.jpg',    cat:'greens',  delta:0,
+  { id:'scentleaf', name:'Scent leaf',      unit:'per bunch · nchanwu',    price:400,  soon:true, glyph:'leaf',    cat:'greens',  delta:0,
     why:'Steady all week',
     syn:['scent leaf','scentleaf','nchanwu','efirin','basil','daidoya'] },
 
   { id:'okra',      name:'Okra',            unit:'per rubber',             price:900,  img:'okra.jpg',         cat:'veg',     delta:6,
     why:'End of the local season',
     syn:['okra','okro','ila','kubewa','okwuru','ọkwụrụ'] },
-  { id:'gardenegg', name:'Garden eggs',     unit:'per rubber',             price:1100, img:'gardenegg.jpg',    cat:'veg',     delta:-2,
+  { id:'gardenegg', name:'Garden eggs',     unit:'per rubber',             price:1100, soon:true, glyph:'gegg',    cat:'veg',     delta:-2,
     why:'Plenty at both stalls',
     syn:['garden egg','garden eggs','anara','igba','yalo','aubergine','eggplant'] },
-  { id:'peppermix', name:'Blended pepper',  unit:'1 litre tub · milled',   price:2400, img:'rodo.jpg',         cat:'veg',     delta:-8,
+  { id:'peppermix', name:'Blended pepper',  unit:'1 litre tub · milled',   price:2400, img:'rodoReal.jpg',         cat:'veg',     delta:-8,
     why:'Follows the tomato price down',
     syn:['blended pepper','pepper mix','ground pepper','stew base','obe','miya','ata lilo'] },
 
-  { id:'yam',       name:'Yam tuber',       unit:'medium · cut-tested',    price:4200, img:'yam.jpg',          cat:'roots',   delta:11,
-    why:'Between harvests — the yearly squeeze',
+  { id:'yam',       name:'Yam tuber',       unit:'medium · cut-tested',    price:4200, soon:true, glyph:'yam',          cat:'roots',   delta:11,
+    why:'Between harvests, the yearly squeeze',
     syn:['yam','ji','isu','doya','tuber'] },
-  { id:'plantainU', name:'Unripe plantain', unit:'5 fingers',              price:1600, img:'plantain.jpg',     cat:'roots',   delta:0,
+  { id:'plantainU', name:'Unripe plantain', unit:'5 fingers',              price:1600, soon:true, glyph:'plantain',     cat:'roots',   delta:0,
     why:'Steady all week',
     syn:['unripe plantain','green plantain','plantain','ogede','ayaba','abuba','boli'] },
-  { id:'plantainR', name:'Ripe plantain',   unit:'5 fingers · dodo',       price:1700, img:'plantain.jpg',     cat:'roots',   delta:-4,
+  { id:'plantainR', name:'Ripe plantain',   unit:'5 fingers · dodo',       price:1700, soon:true, glyph:'plantain',     cat:'roots',   delta:-4,
     why:'More ripening than people are buying',
     syn:['ripe plantain','dodo','ogede didun','sweet plantain'] },
 
@@ -81,7 +81,7 @@ KASU.PRODUCTS = [
     why:'Priced on the week’s best fruit',
     syn:['fruit box','fruits','mixed fruit','fruit basket'] },
 
-  { id:'catfish',   name:'Fresh catfish',   unit:'per kg · cleaned',       price:3500, img:'catfish.jpg',      cat:'protein', delta:3,
+  { id:'catfish',   name:'Fresh catfish',   unit:'per kg · cleaned',       price:3500, soon:true, glyph:'fish',      cat:'protein', delta:3,
     why:'Fuel cost on the Lokoja run',
     syn:['catfish','cat fish','fish','azu','eja','ẹja','kifi','point and kill'] },
   { id:'chicken',   name:'Whole chicken',   unit:'per bird · dressed',     price:6500, img:'chicken.jpg',      cat:'protein', delta:0,
@@ -91,13 +91,13 @@ KASU.PRODUCTS = [
   { id:'stewkit',   name:'Stew Base Kit',   unit:'tomato · tatashe · rodo · onion', price:6300, img:'stew.jpg',   cat:'kits', delta:-7,
     why:'Tracks the tomato board',
     syn:['stew kit','stew base kit','stew base','obe kit'] },
-  { id:'greenskit', name:'Soup Greens Kit', unit:'ugu · efo · waterleaf · scent',   price:2300, img:'jollof.jpg', cat:'kits', delta:-3,
+  { id:'greenskit', name:'Soup Greens Kit', unit:'ugu · efo · waterleaf · scent',   price:2300, img:'efo.jpg', cat:'kits', delta:-3,
     why:'Greens all cheap together',
     syn:['soup kit','greens kit','soup greens','vegetable kit'] },
 
   /* ---- Pantry: sealed and dry goods. -------------------------------------
      These carry `sealed:true` and a glyph instead of a photograph, because
-     nobody inspects a sealed bag of salt — the freshness promise does not
+     nobody inspects a sealed bag of salt, the freshness promise does not
      apply to them and the interface should not pretend otherwise. It also
      keeps us from illustrating our own listings with other companies'
      packaging, which is what stock photos of branded groceries always are. */
@@ -191,7 +191,7 @@ KASU.DISTRICTS = ['Wuse II','Garki','Maitama','Jabi','Gwarinpa'];
 KASU.LEDGER = [
   { tm:'06:02', t:'Order confirmed',       s:'Slot held for the morning run' },
   { tm:'06:15', t:'Checker at the market', s:'Ngozi A. arrived before the front tables filled' },
-  { tm:'06:50', t:'Your items picked',     s:'Chosen by hand — no pre-packed bags accepted' },
+  { tm:'06:50', t:'Your items picked',     s:'Chosen by hand, no pre-packed bags accepted' },
   { tm:'07:42', t:'Counted & photographed',s:'Rejects pulled, photo attached below', proof:true },
   { tm:'08:20', t:'Out for delivery',      s:'Ibrahim is riding to your district' },
   { tm:'09:05', t:'Delivered',             s:'Anything off? One tap, no questions.' }
@@ -227,15 +227,15 @@ KASU.SELLER = {
   ],
   rejections:[
     { id:'tomloose', n:3, why:'Soft at the stem, bruising under the skin', img:'tomato.jpg' },
-    { id:'onion',    n:2, why:'Necks damp — early sprouting risk',         img:'onion.jpg' }
+    { id:'onion',    n:2, why:'Necks damp, early sprouting risk',         img:'onion.jpg' }
   ]
 };
 
 /* ---- Admin / ops demo data ---- */
 KASU.VENDORS = [
-  { name:'Stall 4 — Ngozi A.',  covers:'Tomatoes, peppers, onions', week:6,  avg:7.4,  flags:2,  months:14 },
-  { name:'Stall 11 — Emeka O.', covers:'Greens, tubers, plantain',  week:11, avg:9.1,  flags:5,  months:9 },
-  { name:'Stall 7 — dropped',   covers:'Was: greens',               week:19, avg:16.2, flags:14, months:0, dropped:true }
+  { name:'Stall 4, Ngozi A.',  covers:'Tomatoes, peppers, onions', week:6,  avg:7.4,  flags:2,  months:14 },
+  { name:'Stall 11, Emeka O.', covers:'Greens, tubers, plantain',  week:11, avg:9.1,  flags:5,  months:9 },
+  { name:'Stall 7, dropped',   covers:'Was: greens',               week:19, avg:16.2, flags:14, months:0, dropped:true }
 ];
 
 KASU.RUNS = [
@@ -260,4 +260,14 @@ KASU.FLAGS = [
   { id:'KS-2477', item:'Tomatoes, loose', why:'Two soft at the bottom', st:'replaced', vendor:'Stall 4' },
   { id:'KS-2474', item:'Ugu leaves',      why:'Wilted on arrival',      st:'refunded', vendor:'Stall 11' },
   { id:'KS-2471', item:'Yam tuber',       why:'Hollow at the cut',      st:'open',     vendor:'Stall 11' }
+];
+
+/* Dinner ideas for the spinner. Every id is a real line in the catalogue. */
+KASU.MEALS = [
+  { n:'Jollof rice',        img:'tomatoBasket.jpg', q:'For people who fight over the bottom pot.', items:['rice','tombasket','tatashe','rodo','onion'] },
+  { n:'Chicken stew',       img:'stew.jpg',         q:'Cook once. Eat till Wednesday.',            items:['stewkit','chicken'] },
+  { n:'Efo riro',           img:'efo.jpg',          q:'Vegetables, but make it owambe.',           items:['efo','tatashe','rodo','onion','crayfish','palmoil'] },
+  { n:'Okra soup',          img:'okra.jpg',         q:'If it does not draw, start again.',         items:['okra','rodo','onion','crayfish','palmoil'] },
+  { n:'Beans and dodo',     img:'onion.jpg',        q:'A peace treaty on a plate.',                items:['beans','plantainR','palmoil','onion','rodo'] },
+  { n:'Yam and egg sauce',  img:'tomato.jpg',       q:'Saturday morning, sorted.',                 items:['yam','eggs','tomloose','onion','rodo'] }
 ];

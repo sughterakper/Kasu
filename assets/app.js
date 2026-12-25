@@ -1,8 +1,8 @@
-/* Kasua — the app. Hash-routed, no build step, no dependencies.
+/* Kasua, the app. Hash-routed, no build step, no dependencies.
    Three roles share one state so the demo actually hangs together:
-     #/buy/*   buyer   — market, price board, shopping list, packages, orders
-     #/sell/*  seller  — the market vendor: demand, pickups, score, payouts
-     #/ops/*   admin   — vendor scoring, spoilage, flags queue, zones          */
+     #/buy/*   buyer  , market, price board, shopping list, packages, orders
+     #/sell/*  seller , the market vendor: demand, pickups, score, payouts
+     #/ops/*   admin  , vendor scoring, spoilage, flags queue, zones          */
 (function () {
   'use strict';
 
@@ -78,20 +78,55 @@
     clearTimeout(tTimer); tTimer = setTimeout(function(){ el.remove(); }, 2200);
   }
 
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* The thing you tapped is the thing that travels: the product picture lifts
+     off its card and drops into the basket tab. */
   function fly(ev) {
-    if (!ev || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!ev || CALM.matches || !ev.currentTarget) return;
     var target = document.querySelector('.nav a[data-t="basket"]');
-    if (!target || !ev.currentTarget) return;
-    var a = ev.currentTarget.getBoundingClientRect(), b = target.getBoundingClientRect();
+    if (!target) return;
+    var card = ev.currentTarget.closest('.pc'), src = card && card.querySelector('.im');
+    var a = (src || ev.currentTarget).getBoundingClientRect(), b = target.getBoundingClientRect();
     var d = document.createElement('div'); d.className = 'fly';
-    d.style.left = (a.left + a.width/2 - 7) + 'px';
-    d.style.top  = (a.top  + a.height/2 - 7) + 'px';
+    var im = src && src.querySelector('img');
+    if (im) d.style.backgroundImage = 'url("' + im.currentSrc + '")';
+    d.style.left = (a.left + a.width/2 - 32) + 'px'; d.style.top = (a.top + a.height/2 - 32) + 'px';
     document.body.appendChild(d);
+    var x = b.left + b.width/2 - a.left - a.width/2, y = b.top + 20 - a.top - a.height/2;
     d.animate([
-      { transform:'translate(0,0) scale(1)', opacity:1 },
-      { transform:'translate(' + (b.left+b.width/2-a.left-a.width/2) + 'px,' +
-                  (b.top+b.height/2-a.top-a.height/2) + 'px) scale(.35)', opacity:.2 }
-    ], { duration:520, easing:'cubic-bezier(.3,.1,.3,1)' }).onfinish = function(){ d.remove(); };
+      { transform:'translate(0,0) scale(1.15)', opacity:1 },
+      { transform:'translate(' + x*.35 + 'px,' + (y*.2 - 70) + 'px) scale(1) rotate(-12deg)', opacity:1, offset:.38 },
+      { transform:'translate(' + x + 'px,' + y + 'px) scale(.2) rotate(18deg)', opacity:.7 }
+    ], { duration:620, easing:'cubic-bezier(.4,.1,.3,1)' }).onfinish = function () {
+      d.remove();
+      var ico = document.querySelector('.nav a[data-t="basket"] .ico');
+      if (ico) ico.animate([{transform:'scale(1)'},{transform:'scale(1.35) rotate(-10deg)'},{transform:'scale(1)'}], {duration:320, easing:'cubic-bezier(.2,.8,.2,1)'});
+    };
+    if (navigator.vibrate) navigator.vibrate(8);
+  }
+
+  /* Gold, leaf and tomato confetti. Saved for things worth celebrating. */
+  function party(n) {
+    if (CALM.matches) return;
+    var c = document.createElement('canvas'), dev = document.querySelector('.device') || document.body, box = dev.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = box.width, H = Math.min(box.height, innerHeight);
+    c.className = 'party'; c.width = W*dpr; c.height = H*dpr;
+    c.style.cssText = 'left:' + box.left + 'px;top:' + Math.max(0, box.top) + 'px;width:' + W + 'px;height:' + H + 'px';
+    document.body.appendChild(c);
+    var g = c.getContext('2d'), col = ['#F3D890','#E3BD69','#C99A45','#2E9C6B','#D8412A','#FFF6DC'], p = [], t0 = performance.now();
+    for (var i = 0; i < (n || 90); i++) p.push({ x:W/2 + (Math.random()-.5)*60, y:H*.62, vx:(Math.random()-.5)*W*1.7, vy:-H*(.75+Math.random()*.85), s:5+Math.random()*7, r:Math.random()*6, w:(Math.random()-.5)*14, c:col[i%col.length], o:i%3 });
+    (function draw(now) {
+      var t = (now - t0)/1000; g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+      if (t > 2.2) { c.remove(); return; }
+      p.forEach(function (q) {
+        g.save(); g.globalAlpha = Math.min(1, (2.2-t)*2);
+        g.translate(q.x + q.vx*t*(1-t*.18), q.y + q.vy*t + H*.95*t*t); g.rotate(q.r + q.w*t); g.fillStyle = q.c;
+        if (q.o) g.fillRect(-q.s/2, -q.s/4, q.s, q.s/2); else { g.beginPath(); g.arc(0,0,q.s*.4,0,7); g.fill(); }
+        g.restore();
+      });
+      requestAnimationFrame(draw);
+    })(t0);
   }
 
   /* ============================================================
@@ -150,7 +185,60 @@
   /* ---------------- actions ---------------- */
   var A = {}; window.KA = A;
 
-  A.add = function (id, ev) { fly(ev); S.cart[id]=(S.cart[id]||0)+1; save(); render(); };
+  A.add = function (id, ev) {
+    var was = meetsMin();
+    fly(ev); S.cart[id]=(S.cart[id]||0)+1; save(); render();
+    if (!was && meetsMin()) { party(60); toast(t('min_done')); }
+  };
+  var query = '';
+  A.search = function (el) { query = el.value; render(); };
+  A.searchClear = function () { query = ''; var q = document.getElementById('q'); if (q) { q.value = ''; q.focus(); } render(); };
+
+  /* Dinner, decided. A quick spin through the meals, then one tap to shop it. */
+  var spinT;
+  function cookSheet() {
+    var d = document.querySelector('dialog.sheet');
+    if (!d) {
+      d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-label', 'Dinner spinner');
+      d.addEventListener('click', function (e) { if (e.target === d) A.cookClose(); });
+      d.addEventListener('close', function () { clearTimeout(spinT); });
+      document.body.appendChild(d);
+    }
+    return d;
+  }
+  A.cook = function () { var d = cookSheet(); d.classList.remove('bye'); if (!d.open) d.showModal(); spin(); };
+  A.cookClose = function () {
+    var d = cookSheet(); d.classList.add('bye');
+    setTimeout(function () { if (d.open) d.close(); d.classList.remove('bye'); }, CALM.matches ? 0 : 240);
+  };
+  var lastMeal = -1;
+  function spin() {
+    var d = cookSheet(), M = KASU.MEALS, pick;
+    do { pick = Math.floor(Math.random()*M.length); } while (pick === lastMeal);
+    lastMeal = pick;
+    var seq = []; for (var i = 0; i < 14; i++) seq.push(M[(pick + 14 - i) % M.length].n);
+    seq.push(M[pick].n);
+    d.innerHTML = '<div class="reel" aria-hidden="true"><img src="assets/brand/tomato-happy.webp" alt=""><div class="win"><ul>' +
+      seq.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<p class="hush">The tomato is thinking.</p>';
+    var ul = d.querySelector('ul'), h = ul.firstChild.offsetHeight, end = -(seq.length-1)*h;
+    ul.style.transform = 'translateY(' + end + 'px)';
+    if (!CALM.matches) ul.animate([{transform:'translateY(0)'},{transform:'translateY(' + end + 'px)'}], {duration:1500, easing:'cubic-bezier(.12,.75,.15,1)'});
+    clearTimeout(spinT); spinT = setTimeout(function () { land(pick); }, CALM.matches ? 0 : 1600);
+  }
+  function land(k) {
+    var m = KASU.MEALS[k], d = cookSheet(), sum = m.items.reduce(function (a, id) { return a + P(id).price; }, 0);
+    d.innerHTML = '<div class="dish"><img src="' + IMG + m.img + '" alt=""><button class="x" onclick="KA.cookClose()" aria-label="Close">' + I('plus') + '</button>' +
+      '<div><h2>' + esc(m.n) + '</h2><p>' + esc(m.q) + '</p></div></div><div class="need">' +
+      m.items.map(function (id) { return '<div class="kv"><span>' + esc(P(id).name) + '</span><b class="num">' + fmt(P(id).price) + '</b></div>'; }).join('') +
+      '<div class="kv tot"><span>' + t('total') + '</span><span class="num">' + fmt(sum) + '</span></div></div>' +
+      '<div class="acts"><button class="btn" autofocus onclick="KA.cookAdd(' + k + ')">' + I('basket') + 'Put it all in my basket</button>' +
+      '<button class="linkbtn" onclick="KA.cook()">Spin again</button></div>';
+  }
+  A.cookAdd = function (k) {
+    KASU.MEALS[k].items.forEach(function (id) { S.cart[id] = (S.cart[id]||0) + 1; });
+    save(); A.cookClose(); location.hash = '#/buy/basket'; setTimeout(function () { party(70); toast(KASU.MEALS[k].n + ' ' + t('meal_in')); }, 260);
+  };
   A.dec = function (id) { if(!S.cart[id])return; S.cart[id]--; if(S.cart[id]<=0) delete S.cart[id]; save(); render(); };
   A.cat = function (c) { S.cat=c; save(); render(); };
   A.district = function (d) { S.district=d; save(); render(); };
@@ -188,6 +276,7 @@
     S.listResult.found.forEach(function (m) { S.cart[m.id] = (S.cart[m.id]||0) + m.qty; });
     save(); location.hash = '#/buy/basket'; toast(t('added'));
   };
+  A.listTry = function () { S.listText = '2 tomato basket\nmeji dodo\none ugu\nonions\nice cream'; A.listBuild(); };
   A.listClear = function () { S.listText=''; S.listResult=null; save(); render(); };
 
   /* packages */
@@ -221,15 +310,15 @@
                 earned:pointsFor(total), pay:S.pay,
                 sched:{ day:S.sched.day, slot:S.sched.slot } };
     S.cart = {}; save();
-    location.hash = '#/buy/track'; startClock();
+    location.hash = '#/buy/track'; startClock(); setTimeout(function(){ party(130); toast(t('order_in')); }, 220);
   };
   A.flag = function () { if(!S.order) return; S.order.flagged=true; save(); render(); toast(t('flagged_ok')); };
   A.collect = function () {
     if(!S.order || S.order.collected) return;
     S.order.collected = true; S.points += S.order.earned; S.streak += 1;
-    save(); render(); toast('+' + S.order.earned + ' ' + t('points_label'));
+    save(); render(); party(110); toast('+' + S.order.earned + ' ' + t('points_label'));
   };
-  A.redeem = function () { toast('—', false); };
+  A.redeem = function () { toast(t('redeem_soon'), false); };
 
   /* seller */
   A.accept = function (id) { S.accepted[id] = !S.accepted[id]; save(); render(); };
@@ -274,7 +363,7 @@
   /* ---------------- chrome ---------------- */
   function topbar() {
     var n = cartCount();
-    return '<div class="bar"><div class="barrow">' +
+    return '<div class="bar" data-k="bar"><div class="barrow">' +
       '<div style="flex:1;min-width:0">' +
         '<div class="wm">' + MARK() + 'Kasua</div>' +
         '<div class="loc">' + I('pin') + esc(S.district) + ' · ' + t('delivering_to') + '</div>' +
@@ -282,7 +371,8 @@
       '<a class="iconbtn" href="#/buy/basket" aria-label="' + t('nav_basket') + '">' + I('basket') +
         (n ? '<span class="dot num">' + n + '</span>' : '') + '</a>' +
       '</div>' +
-      '<div class="searchb">' + I('search') + '<span>' + t('search_ph') + '</span></div>' +
+      '<label class="searchb" for="q">' + I('search') + '<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(t('search_ph')) + '" aria-label="' + esc(t('search_ph')) + '" value="' + esc(query) + '" oninput="KA.search(this)">' +
+        (query ? '<button class="sx" onclick="KA.searchClear()" aria-label="Clear search">' + I('plus') + '</button>' : '') + '</label>' +
       '<div class="cutoff">' + I('clock') + '<span>' + t('closes_in') + '</span>' +
         '<span class="t num">' + cutoffText() + '</span></div>' +
       '</div>';
@@ -300,7 +390,8 @@
 
   function nav(role, active) {
     var n = cartCount();
-    return '<nav class="nav">' + NAVS[role].map(function (x) {
+    var at = 0; NAVS[role].forEach(function (x, i) { if (x.r === active) at = i; });
+    return '<nav class="nav" data-k="nav-' + role + '" style="--n:' + NAVS[role].length + ';--i:' + at + '"><i class="glide"></i>' + NAVS[role].map(function (x) {
       return '<a href="#/' + role + '/' + x.r + '" data-t="' + x.r + '" class="' + (x.r===active?'on':'') + '">' +
         I(x.i) + '<span>' + t(x.k) + '</span>' +
         (x.badge && n ? '<span class="dot num">' + n + '</span>' : '') + '</a>';
@@ -313,8 +404,8 @@
   }
 
   function shell(inner, role, active, bar) {
-    return '<div class="device">' + (bar || '') +
-      '<div class="scroll"><div class="screen">' + inner + '</div></div>' +
+    return '<div class="device" data-k="device">' + (bar || '') +
+      '<div class="scroll" data-k="scroll"><div class="screen ' + way + '" data-k="' + curRoute + '">' + inner + '</div></div>' +
       nav(role, active) + '</div>';
   }
 
@@ -334,12 +425,12 @@
   }
 
   /* ============================================================
-     WELCOME — first run. Two decisions, both already answered, so
+     WELCOME, first run. Two decisions, both already answered, so
      the fast path in is a single tap. Language comes first because
      everything after it is unreadable to the wrong reader.
      ============================================================ */
   function screenWelcome() {
-    return '<div class="welcome">' +
+    return '<div class="welcome" data-k="welcome"><img class="scene" src="' + IMG + 'heroStall.jpg" alt="">' +
       '<div class="top"><div class="wm">' + MARK() + 'Kasua</div>' +
       '<h1>' + t('w_tagline') + '</h1>' +
       '<p class="sub">' + t('w_sub') + '</p></div>' +
@@ -363,7 +454,7 @@
   }
 
   /* ============================================================
-     BUYER — market
+     BUYER, market
      ============================================================ */
   /* One visual rule, no exceptions: a photograph means a person inspected it,
      a glyph tile means it arrived sealed. That distinction is the product, so
@@ -371,23 +462,24 @@
   function pcard(p) {
     var q = S.cart[p.id] || 0;
     var top = p.sealed
-      ? '<div class="im sealed">' + I(p.glyph || 'sachet') +
-          '<span class="sealb">' + t('sealed') + '</span></div>'
-      : '<div class="im"><img src="'+IMG+p.img+'" alt="'+esc(p.name)+'" loading="lazy">' +
-          '<span class="stampb">'+I('check')+t('checked_at')+' 07:42</span></div>';
-    return '<article class="pc' + (p.sealed ? ' is-sealed' : '') + '">' + top +
-      '<div class="bd"><h4 class="nm">'+esc(p.name)+'</h4>' +
-      '<p class="un">'+esc(p.unit)+'</p>' +
+      ? '<div class="im sealed">' + I(p.glyph || 'sachet') + '<span class="sealb">' + t('sealed') + '</span></div>'
+      : p.soon
+      ? '<div class="im soon">' + I(p.glyph) + '<span class="sealb">' + t('photo_soon') + '</span></div>'
+      : '<div class="im"><img src="'+IMG+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></div>';
+    return '<article class="pc' + (p.sealed ? ' is-sealed' : '') + (q ? ' has' : '') + '" data-k="' + p.id + '">' + top +
+      '<div class="bd"><h4 class="nm">'+esc(p.name)+'</h4><p class="un">'+esc(p.unit)+'</p>' +
       '<div class="ft"><span class="pr num">'+fmt(p.price)+'</span>' +
-      '<button class="add'+(q?' in':'')+'" onclick="KA.add(\''+p.id+'\',event)" aria-label="'+t('add')+' '+esc(p.name)+'">' +
-        (q ? '<span class="num">'+q+'</span>' : I('plus')) + '</button>' +
+      '<div class="step' + (q ? ' open' : '') + '">' +
+        '<button class="less" onclick="KA.dec(\''+p.id+'\')" aria-label="Remove one '+esc(p.name)+'"' + (q ? '' : ' tabindex="-1" aria-hidden="true"') + '>' + I('minus') + '</button>' +
+        '<span class="num" aria-live="polite">' + (q || '') + '</span>' +
+        '<button class="add" onclick="KA.add(\''+p.id+'\',event)" aria-label="'+t('add')+' '+esc(p.name)+'">' + I('plus') + '</button></div>' +
       '</div></div></article>';
   }
 
   /* Row thumbnails follow the same rule. */
   function thumb(p, cls) {
-    return p.sealed
-      ? '<span class="th sealed">' + I(p.glyph || 'sachet') + '</span>'
+    return (p.sealed || p.soon)
+      ? '<span class="' + (cls || 'th') + (p.soon ? ' th soon' : ' th sealed') + '">' + I(p.glyph || 'sachet') + '</span>'
       : '<img class="' + (cls || 'th') + '" src="'+IMG+p.img+'" alt="" loading="lazy">';
   }
 
@@ -399,15 +491,27 @@
   }
 
   function screenMarket() {
-    var list = KASU.PRODUCTS.filter(function(p){ return inCat(p, S.cat); });
+    var find = query.trim().toLowerCase();
+    var list = KASU.PRODUCTS.filter(function (p) {
+      if (!find) return inCat(p, S.cat);
+      return p.name.toLowerCase().indexOf(find) >= 0 || (p.syn || []).some(function (x) { return x.indexOf(find) >= 0; });
+    });
+    if (find) {
+      var f = '<div class="sect"><h3>' + (list.length ? (list.length === 1 ? '1 ' + t('item_one') : list.length + ' ' + t('items')) : t('nothing')) + '</h3></div>';
+      f += list.length ? '<div class="grid" data-k="grid">' + list.map(pcard).join('') + '</div>'
+        : '<div class="empty"><img class="mood" src="assets/brand/tomato-bad.webp" alt=""><p>' + t('nothing_sub') + '</p></div>';
+      return shell(f, 'buy', 'market', topbar());
+    }
     var label = KASU.CATS.filter(function(c){ return c.id===S.cat; })[0];
 
     /* Order matters more than size here. Everything that is not a product is
        chrome competing with the one thing the shopper came for, so the stats
        collapse to a single slim strip and the package promo moves below the
-       grid — the shelf starts near the top instead of 650px down. */
+       grid, the shelf starts near the top instead of 650px down. */
     var h = trackbar();
 
+    h += '<button class="spinner" data-k="spin" onclick="KA.cook()"><span><b>' + t('spin_title') + '</b><small>' + t('spin_sub') + '</small></span>' +
+      '<img src="assets/brand/tomato-happy.webp" alt="" width="96" height="96"></button>';
     h += '<div class="statstrip">' +
       '<span class="s"><span class="ic leaf">'+I('streak')+'</span>' +
         '<b class="num">'+S.streak+'</b> '+t('streak_weeks')+'</span>' +
@@ -430,7 +534,7 @@
 
     h += '<div class="sect"><h3>'+esc(S.cat==='all' ? t('todays_market') : catLabel(label))+'</h3>' +
          '<span class="m">'+list.length+' '+t('items')+'</span></div>';
-    h += '<div class="grid">' + list.map(pcard).join('') + '</div>';
+    h += '<div class="grid" data-k="grid">' + list.map(pcard).join('') + '</div>';
 
     h += '<a class="promo" href="#/buy/packages"><img src="'+IMG+'basketBox.jpg" alt=""><span class="sh"></span>' +
       '<div class="in"><div class="lbl">'+t('promo_eyebrow')+'</div>' +
@@ -441,7 +545,7 @@
   }
 
   /* ============================================================
-     BUYER — price board
+     BUYER, price board
      ============================================================ */
   function priceRow(p) {
     return '<div class="prow">' + thumb(p,'pth') +
@@ -473,13 +577,13 @@
 
     h += '<div class="panel"><div class="lbl">'+t('why_moved')+'</div>' +
       '<p class="tiny mut" style="margin:.35rem 0 0">Prices come from what the checker actually paid at the stall that morning, ' +
-      'not a markup on a list. When the market moves, this board moves with it — up as well as down.</p></div>';
+      'not a markup on a list. When the market moves, this board moves with it, up as well as down.</p></div>';
 
     return shell(h, 'buy', 'prices', '');
   }
 
   /* ============================================================
-     BUYER — shopping list (type it or photograph it)
+     BUYER, shopping list (type it or photograph it)
      ============================================================ */
   function screenList() {
     var h = head(t('list_title'));
@@ -493,6 +597,7 @@
         '<label class="way" for="lphoto">'+I('camera','lg')+'<span>'+t('list_photo')+'</span></label>' +
         '<input id="lphoto" type="file" accept="image/*" capture="environment" hidden onchange="KA.listPhoto(this)">' +
       '</div>' +
+      (S.listText ? '' : '<button class="linkbtn" onclick="KA.listTry()">' + t('list_try') + '</button>') +
       '<p class="note" style="margin-top:.5rem">'+t('list_photo_note')+'</p>' +
       '</div>';
 
@@ -531,14 +636,14 @@
   }
 
   /* ============================================================
-     BUYER — basket, checkout (with scheduling + approval)
+     BUYER, basket, checkout (with scheduling + approval)
      ============================================================ */
   function screenBasket() {
     var ids = Object.keys(S.cart);
     var h = head(t('basket_title'));
 
     if (!ids.length) {
-      h += '<div class="empty"><div class="ic">'+I('basket','lg')+'</div>' +
+      h += '<div class="empty"><img class="mood" src="assets/brand/tomato-plain.webp" alt="">' +
         '<h3>'+t('basket_empty')+'</h3><p>'+t('basket_empty_sub')+'</p>' +
         '<a class="btn ghost" href="#/buy/market" style="max-width:15rem;margin:0 auto">'+t('browse')+'</a></div>';
       return shell(h, 'buy', 'basket', '');
@@ -546,7 +651,7 @@
 
     h += '<div>' + ids.map(function (id) {
       var p = P(id);
-      return '<div class="row">' + thumb(p) +
+      return '<div class="row" data-k="' + id + '">' + thumb(p) +
         '<div class="bd"><div class="nm">'+esc(p.name)+'</div>' +
         '<div class="un num">'+fmt(p.price)+' · '+esc(p.unit)+'</div></div>' +
         '<div class="qty"><button class="qb" onclick="KA.dec(\''+id+'\')" aria-label="−">'+I('minus')+'</button>' +
@@ -569,7 +674,7 @@
         '<div style="flex:1;min-width:0">' +
         '<b>' + fill('min_short', { X: fmt(shortfall()) }) + '</b>' +
         '<small>' + fill('min_note', { MIN: fmt(MIN_SPEND) }) + '</small>' +
-        '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="progress"><i style="width:' + pct + '%"></i><img src="assets/brand/tomato-' + (pct > 60 ? 'happy' : 'wink') + '.webp" alt="" style="left:' + pct + '%;transform:translate(-50%,-50%) rotate(' + Math.round(pct*7.2) + 'deg)"></div>' +
         '</div></div>';
       h += '<div class="sticky"><button class="btn" disabled aria-disabled="true">' +
         t('checkout') + ' · <span class="num">' + fmt(MIN_SPEND) + '</span> ' + t('min_title').toLowerCase() + '</button>' +
@@ -650,7 +755,7 @@
   }
 
   /* ============================================================
-     BUYER — packages (fixed day, fixed time, repeats weekly)
+     BUYER, packages (fixed day, fixed time, repeats weekly)
      ============================================================ */
   function screenPackages() {
     var d = S.pkgDraft;
@@ -716,7 +821,7 @@
   }
 
   /* ============================================================
-     BUYER — orders + tracking
+     BUYER, orders + tracking
      ============================================================ */
   function screenOrders() {
     var h = head(t('orders_title'), 'buy/me');
@@ -739,7 +844,7 @@
 
   function rejectLine(o) {
     var r=0; for (var k in o.rejected) r+=o.rejected[k];
-    return r ? (r+' '+t('items')) : '—';
+    return r ? (r+' '+t('items')) : '0';
   }
 
   function screenTrack() {
@@ -758,6 +863,10 @@
         '<div class="note">'+esc(schedLabel(o.sched))+'</div></div></div>';
     }
 
+    var far = Math.round(o.step / (KASU.LEDGER.length-1) * 100);
+    h += '<div class="road' + (done ? ' home' : '') + '" role="img" aria-label="' + esc(KASU.LEDGER[o.step].t) + '"><div class="line"><i style="width:' + far + '%"></i></div>' +
+      '<span class="ride" style="left:calc(' + far + '% * .82 + 5%)">' + MARK() + '</span><span class="door">' + I('pin') + '</span>' +
+      '<p><b>' + esc(KASU.LEDGER[o.step].t) + '</b>' + esc(KASU.LEDGER[o.step].s) + '</p></div>';
     h += '<div class="ledger"><div class="lh"><span class="eye">'+t('ledger')+'</span></div>';
     h += KASU.LEDGER.map(function (s, i) {
       var cls = i<o.step ? 'done' : (i===o.step ? 'now' : '');
@@ -805,7 +914,7 @@
   }
 
   /* ============================================================
-     BUYER — Me (settings hub: language, text size, orders, packages)
+     BUYER, Me (settings hub: language, text size, orders, packages)
      ============================================================ */
   function screenMe() {
     var h = head(t('me_title'));
@@ -822,7 +931,7 @@
       '<div class="note">'+t('points_worth')+'</div></div>' +
       '<button class="btnsm" onclick="KA.redeem()">'+t('redeem')+'</button></div>';
 
-    /* language — the reason this app exists for a lot of people */
+    /* language, the reason this app exists for a lot of people */
     h += '<div class="sect"><h3>'+t('language')+'</h3></div>';
     h += '<div class="panel"><div class="langrow">' + KL.LANGS.map(function (L) {
       return '<button class="langbtn'+(KL.getLang()===L.id?' on':'')+'" onclick="KA.lang(\''+L.id+'\')">' +
@@ -871,7 +980,7 @@
      ============================================================ */
   function sellerBar(sub) {
     var V = KASU.SELLER;
-    return '<div class="opsbar">'+I('store')+'<span class="r">'+esc(V.name)+'</span>' +
+    return '<div class="opsbar" data-k="bar">'+I('store')+'<span class="r">'+esc(V.name)+'</span>' +
       '<span class="w">'+esc(V.stall)+'<br>'+esc(sub||V.since)+'</span></div>';
   }
 
@@ -912,7 +1021,7 @@
   function screenSellerPickups() {
     if (!S.order) {
       var e = '<div class="empty"><div class="ic">'+I('scale','lg')+'</div><h3>No live pickup</h3>' +
-        '<p>Place an order in the buyer app — it lands here as a pick list to fill.</p>' +
+        '<p>Place an order in the buyer app, it lands here as a pick list to fill.</p>' +
         '<a class="btn ghost" href="#/buy/market" style="max-width:15rem;margin:0 auto">Open the buyer app</a></div>';
       return shell(e, 'sell', 'pickups', sellerBar('Nothing waiting'));
     }
@@ -975,7 +1084,7 @@
     }).join('');
 
     h += '<div class="panel leaf"><b style="font-size:.92rem">Why you get told</b>' +
-      '<p class="tiny mut" style="margin:.25rem 0 0">A rejection with no reason just costs you money. A rejection with a reason tells you what to stop sending — ' +
+      '<p class="tiny mut" style="margin:.25rem 0 0">A rejection with no reason just costs you money. A rejection with a reason tells you what to stop sending, ' +
       'which is how your rate went from 11% to 6%.</p></div>';
 
     return shell(h, 'sell', 'score', sellerBar('Scored weekly'));
@@ -1008,7 +1117,7 @@
      ADMIN
      ============================================================ */
   function opsBar(sub) {
-    return '<div class="opsbar">'+I('grid')+'<span class="r">Kasua Ops</span>' +
+    return '<div class="opsbar" data-k="bar">'+I('grid')+'<span class="r">Kasua Ops</span>' +
       '<span class="w">Abuja · week 33<br>'+esc(sub||'live')+'</span></div>';
   }
   function sparkline(series, invert) {
@@ -1057,7 +1166,7 @@
           '<div class="note" style="margin-top:.15rem">'+esc(v.covers)+'</div></td>' +
           '<td><b class="num">'+v.week+'%</b></td><td class="num">'+v.avg+'%</td><td class="num">'+v.flags+'</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<p class="tiny mut" style="margin:.7rem 0 0">Two consecutive weeks above 15% and the stall comes off the list. Stall 7 was dropped in March — published, because a scorecard nobody fails is a scorecard nobody is running.</p></div>';
+      '<p class="tiny mut" style="margin:.7rem 0 0">Two consecutive weeks above 15% and the stall comes off the list. Stall 7 was dropped in March, published, because a scorecard nobody fails is a scorecard nobody is running.</p></div>';
     return shell(h, 'ops', 'vendors', opsBar('scored weekly'));
   }
 
@@ -1098,7 +1207,7 @@
     h += '<div class="panel dark"><div class="eye" style="color:var(--gold)">Honest constraint</div>' +
       '<h3 style="margin:.2rem 0">One checker, one market</h3>' +
       '<p class="tiny" style="color:var(--on-deep-2);margin:0">Every number here rests on one person being at Wuse Market at 06:15. ' +
-      'A second checker is the real unlock for a sixth district — not more app features.</p></div>';
+      'A second checker is the real unlock for a sixth district, not more app features.</p></div>';
     return shell(h, 'ops', 'zones', opsBar('coverage'));
   }
 
@@ -1117,7 +1226,7 @@
 
   function route() {
     var r = (location.hash || '').replace(/^#\/?/, '');
-    /* First run lands on welcome whatever the URL says — but only for the
+    /* First run lands on welcome whatever the URL says, but only for the
        buyer. Someone opening the seller or admin view is not a new shopper
        and should not be asked to pick a delivery district. */
     if (!S.seen && (r === '' || r === 'welcome' || r.indexOf('buy') === 0)) return 'welcome';
@@ -1126,24 +1235,57 @@
     return S.seen ? 'buy/market' : 'welcome';
   }
 
-  function render() {
-    var r = route(), root = document.getElementById('root');
-    var prev = root.querySelector('.scroll');
-    var top = prev ? prev.scrollTop : 0;
-    var same = root.getAttribute('data-r') === r;
-    var focusId = document.activeElement && document.activeElement.id;
+  /* Smoothness lives here. The old render threw the whole screen away on every
+     tap, so pictures blinked and nothing could glide. This one compares the new
+     screen with the one on show and changes only what is different. Anything
+     with data-k keeps its identity when a list is filtered or reordered. */
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+    if (a.nodeType !== 1) return;
+    var i, at = a.attributes, bt = b.attributes;
+    for (i = at.length - 1; i >= 0; i--) if (!b.hasAttribute(at[i].name)) a.removeAttribute(at[i].name);
+    for (i = 0; i < bt.length; i++) if (a.getAttribute(bt[i].name) !== bt[i].value) a.setAttribute(bt[i].name, bt[i].value);
+    if (a.nodeName === 'INPUT') { if (a !== document.activeElement && a.type !== 'file') a.value = b.getAttribute('value') || ''; return; }
+    if (a.nodeName === 'TEXTAREA') { if (a !== document.activeElement) a.value = b.value; return; }
+    kids(a, b);
+  }
+  function key(n) { return n.nodeType === 1 ? n.getAttribute('data-k') : null; }
+  function kids(a, b) {
+    var old = {}, next = [].slice.call(b.childNodes), cur, k, n;
+    for (n = a.firstChild; n; n = n.nextSibling) if ((k = key(n))) old[k] = n;
+    var want = {}; next.forEach(function (x) { if ((k = key(x))) want[k] = 1; });
+    cur = a.firstChild;
+    next.forEach(function (x) {
+      while (cur && key(cur) && !want[key(cur)]) { n = cur.nextSibling; cur.remove(); cur = n; }
+      k = key(x);
+      if (k) {
+        if (old[k]) { if (old[k] === cur) cur = cur.nextSibling; else a.insertBefore(old[k], cur); morph(old[k], x); }
+        else a.insertBefore(x, cur);
+      } else if (cur && !key(cur)) { n = cur.nextSibling; morph(cur, x); cur = n; }
+      else a.insertBefore(x, cur);
+    });
+    while (cur) { n = cur.nextSibling; cur.remove(); cur = n; }
+  }
 
-    root.innerHTML = R[r]();
+  var ORDER = ['welcome','buy/market','buy/prices','buy/list','buy/basket','buy/checkout','buy/me','buy/orders','buy/packages','buy/track',
+    'sell/demand','sell/pickups','sell/score','sell/payouts','ops/today','ops/vendors','ops/quality','ops/zones'];
+  var curRoute = '', way = '', places = {};
+
+  function render() {
+    var r = route(), root = document.getElementById('root'), sc = root.querySelector('.scroll');
+    var moved = r !== curRoute, back = ORDER.indexOf(r) < ORDER.indexOf(curRoute);
+    if (moved) { if (sc) places[curRoute] = sc.scrollTop; way = !curRoute ? '' : back ? 'fromleft' : 'fromright'; curRoute = r; }
+    var html = R[r](); if (!html) return;           /* a guarded route sent us elsewhere */
+    var t2 = document.createElement('template'); t2.innerHTML = html;
+    var box = document.createElement('main'); box.appendChild(t2.content);
+    kids(root, box);
     root.setAttribute('data-r', r);
-    if (same) {
-      var sc = root.querySelector('.scroll'); if (sc) sc.scrollTop = top;
-      /* keep the caret where it was — re-rendering under a typing user is rude */
-      if (focusId) { var f = document.getElementById(focusId); if (f) { f.focus(); if (f.setSelectionRange) { var v=f.value.length; f.setSelectionRange(v,v); } } }
-    }
+    if (moved && (sc = root.querySelector('.scroll'))) sc.scrollTop = back ? (places[r] || 0) : 0;
 
     var role = r.split('/')[0];
     document.querySelectorAll('.demobar a[data-role]').forEach(function (a) {
-      a.classList.toggle('on', a.getAttribute('data-role') === role);
+      a.classList.toggle('on', a.getAttribute('data-role') === role || (role === 'welcome' && a.getAttribute('data-role') === 'buy'));
     });
     if (r === 'buy/market') startCountdown();
   }

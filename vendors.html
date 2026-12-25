@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sell with Kasua</title>
+<meta name="description" content="How Kasua will choose, pay and score market sellers.">
+<meta name="theme-color" content="#0B2418">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/vendor.jpg" as="image">
+<link rel="stylesheet" href="assets/home.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="4 2 24 28"><path fill-rule="evenodd" d="M4.6 11.6h22.8l-2 15.2a3 3 0 0 1-3 2.6H9.6a3 3 0 0 1-3-2.6l-2-15.2ZM10.2 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0ZM19.4 16.4v7.8a1.2 1.2 0 0 0 2.4 0v-7.8a1.2 1.2 0 0 0-2.4 0Z"/><path d="M26 2.4c0 6.2-3.6 9.6-8.9 9.6-1.4 0-2.6-.2-3.6-.6 0-6.2 3.6-9.6 8.9-9.6 1.4 0 2.6.2 3.6.6Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="Kasua home"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="market.html">Market</a><a href="weekly.html">Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html" aria-current=page>Vendors</a><a href="contact.html">Contact</a>
+    <a class="btn small" href="app.html">Try the demo</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="intro women"><img src="assets/images/vendor.jpg" alt="Women in bright headwraps at a busy market" fetchpriority="high"><div><h1>Respect to the women who feed us.</h1><p>We want to work with a few great sellers, pay them properly, and keep a fair score.</p></div></section>
+<section class="score cream">
+  <div><h2>How we will keep score.</h2><p>For every 100 tomatoes a stall offers us, how many do we send back? Drag the tomato and see what happens to the seller.</p></div>
+  <div class="meter">
+    <div class="face"><img src="assets/brand/tomato-happy.webp" alt="" width="360" height="360"></div>
+    <label for="rej"><output for="rej"></output></label>
+    <input type="range" id="rej" min="0" max="30" value="6">
+    <div class="ends" aria-hidden="true"><span>0</span><span>15</span><span>30</span></div>
+    <p class="call" aria-live="polite"></p>
+  </div>
+</section>
+<section class="deal">
+  <h2>What sellers get from us.</h2>
+  <div class="mosaic">
+    <figure class="a"><img src="assets/images/marketStreet.jpg" alt="An open market lane lined with bowls of grain" loading="lazy"><figcaption><b>Orders before the market opens</b>They know what we need the night before.</figcaption></figure>
+    <figure class="b"><img src="assets/images/marketFruit.jpg" alt="A seller behind trays of tomatoes under pink umbrellas" loading="lazy"><figcaption><b>Regular money</b>A steady buyer, every week.</figcaption></figure>
+    <figure class="c"><img src="assets/images/heroStall.jpg" alt="A market woman behind baskets of red peppers" loading="lazy"><figcaption><b>A fair score</b>The same rule for every stall.</figcaption></figure>
+  </div>
+</section>
+<section class="split">
+  <div class="text"><h2>Do you sell in Abuja?</h2><p>If your tomatoes are the ones people cross the market for, we want to meet you before we launch.</p><a class="btn" href="contact.html">Talk to us</a></div>
+  <img src="assets/images/tomato.jpg" alt="Ripe red tomatoes piled together" loading="lazy">
+</section>
+<section class="soon small">
+  <h2>Coming soon to Abuja.</h2>
+  <div class="row"><a class="btn dark" href="https://www.instagram.com/kasua.234/" target="_blank" rel="noopener">Follow @kasua.234</a><a class="quiet" href="app.html">Try the demo app</a></div>
+</section>
+</main>
+
+<footer><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Kasua</a><nav aria-label="Footer"><a href="market.html">Market</a><a href="weekly.html">Weekly basket</a><a href="guarantee.html">Guarantee</a><a href="vendors.html">Vendors</a><a href="contact.html">Contact</a></nav><p>Demo site. Sample prices. Nothing is charged.</p></footer>
+<script src="assets/home.js" defer></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 /* ============================================================
-   Kasua — design tokens.
+   Kasua, design tokens.
 
    The scene this is designed for: a 58-year-old woman in Wuse,
    Abuja, standing in her kitchen at 6:40am with hard equatorial
    daylight coming through the window, deciding whether today's
    tomato price is worth it before her day starts. Bright ambient
    light, older eyes, a quick decision. That forces a light theme,
-   high contrast and generous type — not a mood choice.
+   high contrast and generous type, not a mood choice.
 
    Colour strategy: RESTRAINED. Tinted neutrals carry the surface;
    colour appears only on actions and states, never as decoration.
@@ -17,7 +17,7 @@
    --gold is the inspection stamp and nothing else.
 
    Neutrals are tinted toward the brand's own green (chroma .005-.010),
-   deliberately NOT toward warm — a warm near-white would land straight
+   deliberately NOT toward warm, a warm near-white would land straight
    in cream/ivory territory, which is the generic default for this kind
    of app.
 
@@ -56,7 +56,7 @@
   /* --- ink --- */
   --ink:oklch(0.235 0.020 158);       /* #16211a  15.5:1 on bg            */
   --ink-2:oklch(0.445 0.018 158);     /* #4c5750   7.1:1 on bg            */
-  --ink-3:oklch(0.545 0.016 158);     /* #69736d   4.6:1 on bg — AA, and
+  --ink-3:oklch(0.545 0.016 158);     /* #69736d   4.6:1 on bg, AA, and
                                           deliberately not lighter: light
                                           grey "for elegance" is the main
                                           reason interfaces read as cheap */
@@ -76,7 +76,7 @@
   /* --- the inspection stamp, and nothing else --- */
   --gold:oklch(0.700 0.115 82);       /* #c29741  on dark only            */
   --gold-on-deep:oklch(0.780 0.110 82);/* 7.7:1 on --deep                 */
-  --gold-ink:oklch(0.470 0.090 76);   /* #775313  6.9:1 — gold TEXT on light */
+  --gold-ink:oklch(0.470 0.090 76);   /* #775313  6.9:1, gold TEXT on light */
   --gold-tint:oklch(0.960 0.038 82);
 
   /* --- states --- */
